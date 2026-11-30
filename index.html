@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100% Logique</title>
+<style>
+  body{font-family:Arial;background:#0a1a4f;color:#fff;text-align:center;padding:20px}
+  #app{max-width:600px;margin:auto}
+  button{background:#ffd700;border:none;padding:12px 24px;font-size:16px;border-radius:8px;cursor:pointer;margin:8px}
+  .btn-rep{background:#1e3a8a;color:#fff;width:90%}
+  #chrono{font-size:32px;color:#ffd700;font-weight:bold}
+  .defi{background:#122a6e;border-radius:12px;padding:20px;margin:15px 0}
+  .ok{color:#4ade80}.ko{color:#f87171}
+  input{padding:10px;font-size:16px;border-radius:6px;border:none;width:80%}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🧠 100% LOGIQUE</h1>
+  <div id="chrono">⏱ 00:30</div>
+  <div id="zone"><button onclick="demarrer()">▶️ Commencer le quiz</button></div>
+</div>
+<script>
+let score=0, temps=30, timer=null, index=0;
+
+const ENIGMES = [
+  {q:"Un père a 3 fils. Chaque fils a une sœur. Combien d'enfants ?",r:["3","4","6"],ok:"4",exp:"4 enfants : 3 fils + 1 sœur"},
+  {q:"Combien de fois peut-on soustraire 5 de 25 ?",r:["1 fois","5 fois","À l'infini"],ok:"1 fois",exp:"Une seule fois : après, ce n'est plus 25 !"},
+  {q:"Si 3 chats attrapent 3 souris en 3 minutes, combien de chats pour 100 souris en 100 minutes ?",r:["3","100","33"],ok:"3",exp:"3 chats : chacun attrape 1 souris/3 min"},
+  {q:"Un train de 100 m roule à 100 km/h. Combien de temps pour traverser un tunnel de 100 m ?",r:["3,6 s","7,2 s","1 s"],ok:"7,2 s",exp:"Il doit parcourir 200 m (train + tunnel) : 200 m à 100 km/h = 7,2 s"},
+  {q:"Il est 14h50. Dans combien de minutes sera-t-il 15h05 ?",r:["10 min","15 min","25 min"],ok:"15 min",exp:"14h50 + 10 min = 15h00, puis + 5 min = 15h05, donc 15 minutes"},
+  {q:"Un rendez-vous dure 1h15 et commence à 9h20. À quelle heure se termine-t-il ?",r:["10h35","10h45","10h20"],ok:"10h35",exp:"9h20 + 1h = 10h20, puis + 15 min = 10h35"},
+  {q:"Quelle est la suite : 2, 6, 12, 20, 30, ... ?",r:["36","40","42"],ok:"42",exp:"On ajoute 4, 6, 8, 10, puis 12 : 30 + 12 = 42"},
+  {q:"Si hier était demain, aujourd'hui serait vendredi. Quel jour est-on vraiment ?",r:["Dimanche","Mercredi","Lundi"],ok:"Dimanche",exp:"Si hier (dimanche) était demain, aujourd'hui serait vendredi"},
+  {q:"Un nénuphar double de taille chaque jour et couvre l'étang en 30 jours. En combien de jours en couvre-t-il la moitié ?",r:["15 jours","29 jours","10 jours"],ok:"29 jours",exp:"Comme il double chaque jour, la moitié est couverte la veille : 29 jours"},
+  {q:"Combien de minutes y a-t-il dans un jour et demi ?",r:["1 800","2 160","2 400"],ok:"2 160",exp:"1 jour = 1 440 min, une demi-journée = 720 min, total 2 160 min"}
+];
+
+function demarrer(){
+  score=0; index=0; temps=30;
+  majChrono();
+  afficherDefi();
+  timer=setInterval(()=>{temps--;majChrono();if(temps<=0)fin();},1000);
+}
+function majChrono(){
+  const m=String(Math.floor(temps/60)).padStart(2,"0"), s=String(temps%60).padStart(2,"0");
+  document.getElementById("chrono").textContent="⏱ "+m+":"+s;
+}
+function afficherDefi(){
+  const e=ENIGMES[index];
+  document.getElementById("zone").innerHTML=`<div class="defi">
+    <p>Défi ${index+1}/${ENIGMES.length} — Score : ${score}</p>
+    <p><b>${e.q}</b></p>
+    ${e.r.map(r=>`<button class="btn-rep" onclick="repondre('${r.replace(/'/g,"\\'")}')">${r}</button>`).join("")}
+  </div>`;
+}
+function repondre(rep){
+  clearInterval(timer);
+  const e=ENIGMES[index], juste=rep===e.ok;
+  if(juste)score++;
+  document.getElementById("zone").innerHTML=`<div class="defi"><p class="${juste?'ok':'ko'}">${juste?'✅ Exact !':'❌ Raté !'}</p><p>${e.exp}</p></div>
+    <button onclick="suivant()">Défi suivant →</button>`;
+}
+function suivant(){
+  index++;
+  if(index>=ENIGMES.length){fin();return;}
+  temps=Math.max(temps+10,15); // bonus de temps
+  timer=setInterval(()=>{temps--;majChrono();if(temps<=0)fin();},1000);
+  afficherDefi();
+}
+function fin(){
+  clearInterval(timer);
+  document.getElementById("zone").innerHTML=`<div class="defi"><h2>🏁 Fin du quiz !</h2><p>Score : ${score}/${ENIGMES.length} — Temps restant : ${temps}s</p></div>
+  <button onclick="demarrer()">Rejouer</button>`;
+}
+</script>
+</body>
+</html>
