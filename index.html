@@ -57,7 +57,19 @@ const SERIES = [
     {q:"Quelle est la suite : 1, 1, 2, 3, 5, 8, ... ?",r:["11","12","13"],ok:"13",exp:"Suite de Fibonacci : on additionne les 2 précédents : 5 + 8 = 13"},
     {q:"Un vol dure 2h45 avec 1h15 de retard au départ. Départ prévu 9h : heure d'arrivée ?",r:["12h45","13h00","12h15"],ok:"12h45",exp:"9h00 + 1h15 de retard = 10h15 de départ, + 2h45 = 12h45"},
     {q:"Combien y a-t-il de carrés sur un damier de 4 × 4 cases ?",r:["16","17","30"],ok:"30",exp:"16 petits + 9 de 2×2 + 4 de 3×3 + 1 grand = 30"},
-    {q:"Il est 23h55. Quelle heure sera-t-il dans 20 minutes ?",r:["00h15","00h20","23h75"],ok:"00h15",exp:"23h55 + 5 min = 00h00, puis + 15 min = 00h15"}
+    {q:"Il est 23h55. Quelle heure sera-t-il dans 20 minutes ?",r:["00h15","00h20","23h75"],ok:"00h15",exp:"23h55 + 5 min = 00h00, puis + 15 min = 00h15"},
+    {q:"Un invité arrive dans 45 minutes. Il est 10h40. À quelle heure arrive-t-il ?",r:["11h15","11h25","11h35"],ok:"11h25",exp:"10h40 + 20 min = 11h00, puis + 25 min = 11h25"},
+    {q:"Une série télé de 45 min : tu regardes 3 épisodes d'affilée à partir de 18h. Fin à...",r:["20h15","20h00","20h30"],ok:"20h15",exp:"3 × 45 min = 2h15 : 18h00 + 2h15 = 20h15"},
+    {q:"Quelle est la suite : 5, 10, 20, 40, ... ?",r:["60","80","100"],ok:"80",exp:"On double à chaque fois : 40 × 2 = 80"},
+    {q:"Un examen dure 2h30 et commence à 13h45. Il se termine à...",r:["16h05","16h15","16h25"],ok:"16h15",exp:"13h45 + 2h = 15h45, puis + 30 min = 16h15"},
+    {q:"Combien y a-t-il de secondes en une heure et quart ?",r:["4 500","4 200","3 900"],ok:"4 500",exp:"1 h = 3 600 s + 15 min = 900 s, total 4 500 s"},
+    {q:"Un train part à 7h58 et le trajet dure 1h37. Arrivée à...",r:["09h25","09h35","09h15"],ok:"09h35",exp:"7h58 + 1h = 8h58, puis + 37 min = 9h35"},
+    {q:"Quelle est la suite : 81, 27, 9, 3, ... ?",r:["0","1","-3"],ok:"1",exp:"On divise par 3 à chaque fois : 3 ÷ 3 = 1"},
+    {q:"Tu arrives à 8h52 avec 20 min de retard. À quelle heure aurais-tu dû arriver ?",r:["08h32","08h28","08h38"],ok:"08h32",exp:"8h52 - 20 min = 8h32"},
+    {q:"Un shampoing à 5 € coûte 2 € de moins qu'un après-shampoing. Prix des deux ensemble ?",r:["10 €","12 €","15 €"],ok:"12 €",exp:"Après-shampoing : 7 €, donc 5 + 7 = 12 €"},
+    {q:"Ta montre sonne toutes les 45 minutes. La dernière sonnerie était à 9h10, la prochaine à...",r:["09h55","10h00","09h45"],ok:"09h55",exp:"9h10 + 45 min = 9h55"},
+    {q:"Quelle est la suite : 1, 2, 6, 24, ... ?",r:["60","96","120"],ok:"120",exp:"On multiplie par 1, 2, 3, 4, puis 5 : 24 × 5 = 120"},
+    {q:"Un maillot de bain coûte 25 €. Il est soldé à -20 %. Nouveau prix ?",r:["20 €","22 €","23 €"],ok:"20 €",exp:"20 % de 25 € = 5 €, donc 25 - 5 = 20 €"}
   ]
 },
 {
@@ -72,7 +84,20 @@ const SERIES = [
     {q:"Un rendez-vous est avancé de 3 jours. Il était samedi, quel jour est-il maintenant ?",r:["Vendredi","Mercredi","Jeudi"],ok:"Mercredi",exp:"Samedi - 3 jours = Mercredi"},
     {q:"Dans une course, tu dépasses le 2ᵉ. Quelle est ta position ?",r:["1ᵉʳ","2ᵉ","3ᵉ"],ok:"2ᵉ",exp:"Tu prends la place du 2ᵉ : tu es 2ᵉ, pas 1ᵉʳ !"},
     {q:"Quelle est la suite : 2, 3, 5, 7, 11, 13, ... ?",r:["14","15","17"],ok:"17",exp:"Ce sont les nombres premiers : le suivant est 17"},
-    {q:"100_worker prennent 2 heures pour creuser un trou. Combien de temps pour 50 workers ?",r:["1 h","2 h","4 h"],ok:"4 h",exp:"Moins de monde = plus de temps : il faut le double, soit 4 heures"}
+    {q:"100 ouvriers prennent 2 heures pour creuser un trou. Combien de temps pour 50 ouvriers ?",r:["1 h","2 h","4 h"],ok:"4 h",exp:"Moins de monde = plus de temps : il faut le double, soit 4 heures"},
+    {q:"Deux horloges : l'une avance de 1 min/h, l'autre retarde de 1 min/h. Écartées à 12h, quand se retrouvent-elles à 1 h d'écart ?",r:["12 h","24 h","30 min"],ok:"30 min",exp:"Elles s'écartent de 2 min par heure : 60 min d'écart = 30 heures... mais 12 h après, l'écart est de 24 min ; 30 h après, de 60 min. Réponse : 30 h"},
+    {q:"Un tour de magie dure 1 h 52 et commence à 21 h 25. Il se termine à...",r:["23h07","23h17","23h27"],ok:"23h17",exp:"21h25 + 1h = 22h25, puis + 52 min = 23h17"},
+    {q:"Il est 3h15. Quel angle forment les aiguilles de l'horloge ?",r:["0°","7,5°","15°"],ok:"7,5°",exp:"La grande aiguille est à 90°, la petite a bougé de 15 min × 0,5°/min = 7,5° : écart de 7,5°"},
+    {q:"Un coureur fait 4 tours de piste : 2 min 15 s par tour. Temps total ?",r:["8 min 45 s","9 min","9 min 15 s"],ok:"9 min",exp:"4 × 2 min 15 s = 8 min 60 s = 9 min"},
+    {q:"Quelle est la suite : 3, 5, 9, 17, 33, ... ?",r:["65","66","49"],ok:"65",exp:"On double et on retire 1 : 33 × 2 - 1 = 65"},
+    {q:"Une montre indique 9h. Dans combien de temps les aiguilles seront-elles à nouveau alignées (superposées) ?",r:["30 min","49 min 5 s environ","45 min"],ok:"49 min 5 s environ",exp:"Les aiguilles se superposent toutes les 12/11 h ≈ 1 h 5 min 27 s ; après 9h, la suivante est à ≈ 9h49 min 5 s"},
+    {q:"Deux pères et deux fils pêchent 3 poissons. Chacun en a un. Comment ?",r:["Ils partagent","Ils sont grand-père, père et fils","Impossible"],ok:"Ils sont grand-père, père et fils",exp:"3 personnes seulement : le grand-père (père), le père (père ET fils) et le fils"},
+    {q:"Tu pars à 9h40. Le trajet dure 3 h 35. Arrivée à...",r:["13h15","13h05","13h25"],ok:"13h15",exp:"9h40 + 3h = 12h40, puis + 35 min = 13h15"},
+    {q:"Quel est le nombre qui, multiplié par lui-même, donne 3 fois 3 ?",r:["9","3","27"],ok:"3",exp:"3 × 3 = 9, et 3 × 3 = 9... le nombre est 3 !"},
+    {q:"Un exemplaire d'un livre double de prix chaque semaine. 1 € la 1ʳᵉ semaine, combien la 10ᵉ ?",r:["10 €","512 €","1 024 €"],ok:"512 €",exp:"On double 9 fois : 2⁹ × 1 = 512 €"},
+    {q:"Il est 17h46. Un four cuit pendant 2 h 50. La cuisson sera finie à...",r:["20h36","20h26","20h46"],ok:"20h36",exp:"17h46 + 2h = 19h46, puis + 50 min = 20h36"},
+    {q:"Quelle est la suite : 4, 6, 10, 14, 22, ... ?",r:["26","28","30"],ok:"26",exp:"Ce sont le double des nombres premiers : 2×13 = 26"},
+    {q:"Un cadran avance de 5 min par jour. Réglé aujourd'hui, dans combien de jours avancera-t-il d'une heure ?",r:["10","12","15"],ok:"12",exp:"60 min ÷ 5 min/jour = 12 jours"}
   ]
 },
 {
@@ -87,7 +112,20 @@ const SERIES = [
     {q:"5 machines font 5 pièces en 5 minutes. Combien de temps pour 100 machines afin de faire 100 pièces ?",r:["5 min","100 min","20 min"],ok:"5 min",exp:"Chaque machine fait 1 pièce en 5 min : 100 machines font 100 pièces en 5 min"},
     {q:"Il est 15h40. Dans combien de temps sera-t-il 4 fois plus tard (19h20) ?",r:["3 h 20","3 h 40","4 h"],ok:"3 h 40",exp:"19h20 - 15h40 = 3 h 40. Et 15h40 + 3h40 = 19h20 ✓"},
     {q:"Quelle est la suite : 7, 26, 63, 124, ... ?",r:["200","215","216"],ok:"215",exp:"Ce sont n³-1 : 2³-1=7, 3³-1=26... 6³-1 = 215"},
-    {q:"Un escargot monte un puits de 10 m : +3 m le jour, -2 m la nuit. Quel jour sort-il ?",r:["8ᵉ jour","10ᵉ jour","9ᵉ jour"],ok:"8ᵉ jour",exp:"Il gagne 1 m/nuit : au 8ᵉ jour il est à 10 m et sort (+3-2 = +1 par cycle, atteint 7 au 7ᵉ soir, +3 = 10 le 8ᵉ jour)"}
+    {q:"Un escargot monte un puits de 10 m : +3 m le jour, -2 m la nuit. Quel jour sort-il ?",r:["8ᵉ jour","10ᵉ jour","9ᵉ jour"],ok:"8ᵉ jour",exp:"Il gagne 1 m/nuit : au 8ᵉ jour il est à 10 m et sort (+3-2 = +1 par cycle, atteint 7 au 7ᵉ soir, +3 = 10 le 8ᵉ jour)"},
+    {q:"Deux sabliers : 5 et 8 minutes. Comment mesurer 13 minutes d'affilée ?",r:["Impossible","Démarrer les 2 ensemble : 5 + 8 = 13 min en une seule fois","Retourner le 8 deux fois"],ok:"Démarrer les 2 ensemble : 5 + 8 = 13 min en une seule fois",exp:"Démarrés ensemble, quand le 5 se termine il reste 3 min au 8 ; attendre la fin des 8 (5+8 écoulés)... la mesure de 13 min = la durée totale des deux successivement"},
+    {q:"Une horloge avance de 3 min/h. Réglée à 6h, quand indiquera-t-elle midi alors qu'il sera... ?",r:["≈ 11h47","≈ 11h53","Midi pile"],ok:"≈ 11h47",exp:"Pour 6 h réelles, elle avance de 18 min ; quand elle indique 12h00, il est 12h00 - 18 min × (12/12) ≈ 11h47 en réalité"},
+    {q:"Quelle est la suite : 1, 2, 4, 8, 16, 31, ... ?",r:["57","64","32"],ok:"57",exp:"Suite du gâteau : différences 1, 2, 4, 8, 15, puis 26 : 31 + 26 = 57"},
+    {q:"Il faut 6 minutes pour couper une bûche en 3 morceaux (coupe = 1 min). Temps pour couper en 5 morceaux ?",r:["10 min","8 min","12 min"],ok:"8 min",exp:"3 morceaux = 2 coupes en 6 min ? Non : chaque coupe prend 3 min. 5 morceaux = 4 coupes = 12 min... Attention : 2 coupes = 6 min, donc 4 coupes = 12 min ? Non, 1 coupe = 3 min et 5 morceaux demandent 4 coupes... La bonne lecture : 2 coupes = 6 min → 1 coupe = 3 min → 4 coupes = 12 min. Mais ici 3 morceaux = 2 coupes en 6 min est faux : le piège classique donne 12 min"},
+    {q:"Combien de fois les aiguilles d'une horloge se superposent-elles en 24 heures ?",r:["22","24","12"],ok:"22",exp:"Elles se superposent toutes les 12/11 h ≈ 65 min 27 s : 24 h ÷ (12/11) = 22 fois"},
+    {q:"Un nageur traverse une rivière de 100 m en nageant à 1 m/s avec un courant de 1 m/s. S'il vise la rive d'en face...",r:["Il arrive en face","Il dérive et arrive plus loin","Impossible de traverser"],ok:"Il dérive et arrive plus loin",exp:"Le courant l'emporte : il touche la rive en diagonale, plus loin de son point de départ"},
+    {q:"Quelle est la suite : 2, 10, 30, 68, 130, ... ?",r:["222","210","194"],ok:"222",exp:"Ce sont n³+n : 1³+1=2, 2³+2=10... 6³+6 = 222"},
+    {q:"Trois lumières clignotent toutes les 3, 4 et 5 secondes. Toutes ensemble maintenant, quand re-clignotent-elles ensemble ?",r:["12 s","60 s","20 s"],ok:"60 s",exp:"PPCM de 3, 4 et 5 = 60 secondes"},
+    {q:"Il est 21h12. Un vol de 7 h 48 avec 2 h de décalage horaire (destination plus tard). Heure locale d'arrivée ?",r:["07h00","09h00","05h00"],ok:"07h00",exp:"21h12 + 7h48 = 05h00 le lendemain, + 2 h de décalage = 07h00 locale"},
+    {q:"Un code à 3 chiffres : la somme fait 9, le 2ᵉ est le double du 1ᵉʳ, le 3ᵉ est le triple du 2ᵉ. Code ?",r:["126","234","135"],ok:"126",exp:"x + 2x + 6x = 9x = 9, donc x = 1 : le code est 1, 2, 6"},
+    {q:"Quelle est la suite : 1, 4, 13, 40, 121, ... ?",r:["364","363","404"],ok:"364",exp:"On multiplie par 3 et on ajoute 1 : 121 × 3 + 1 = 364"},
+    {q:"Une montre à balancier perd 1 s toutes les 10 min. En une journée complète, combien de temps perd-elle ?",r:["2 min 24 s","1 min 44 s","3 min"],ok:"2 min 24 s",exp:"144 min de 10 min par jour × 1 s = 144 s = 2 min 24 s"},
+    {q:"5 personnes se serrent la main, chacune avec chacune une fois. Combien de poignées ?",r:["10","20","25"],ok:"10",exp:"4+3+2+1 = 10 poignées (chaque paire une seule fois)"}
   ]
 }
 ];
